@@ -9,7 +9,7 @@ import java.util.Optional;
 
 public class Database {
 
-    private static final String DB_URL = "jdbc:sqlite:big5shop.db";
+    private static final String DB_URL = "jdbc:sqlite:" + System.getProperty("big5shop.db", "big5shop.db");
     private static boolean initialized = false;
 
     // ==================================================================================
@@ -105,6 +105,20 @@ public class Database {
 
     private static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(DB_URL);
+    }
+
+    /** Clears all application data. Intended for the explicitly enabled test reset endpoint only. */
+    public static void resetAllData() {
+        transactionVoid(conn -> {
+            try (Statement stmt = conn.createStatement()) {
+                stmt.executeUpdate("DELETE FROM order_items");
+                stmt.executeUpdate("DELETE FROM orders");
+                stmt.executeUpdate("DELETE FROM cart_items");
+                stmt.executeUpdate("DELETE FROM users");
+                stmt.executeUpdate("DELETE FROM items");
+                stmt.executeUpdate("DELETE FROM sqlite_sequence WHERE name IN ('order_items','orders','cart_items','users','items')");
+            }
+        });
     }
 
     @FunctionalInterface
