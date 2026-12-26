@@ -1,0 +1,37 @@
+import {test, expect} from './fixtures.ts';
+
+import {LoginPage} from '../pages/login_page.ts';
+import loginData from '../test-data/login-data.json'
+
+import {SearchPage} from '../pages/search_page.ts';
+import searchData from '../test-data/search-data.json'
+
+test('Item found for valid item', async ({page}) => {
+    const loginPage = new LoginPage(page);
+    const searchPage = new SearchPage(page);
+
+    await loginPage.gotoLoginPage();
+    await loginPage.login(
+        loginData.valid_user.email, 
+        loginData.valid_user.password
+    );
+
+    await searchPage.searchForItem(searchData.valid_item.name);
+    await expect(searchPage.getItemCard(searchData.valid_item.name)).toBeVisible();
+})
+
+test('No items found for invalid item', async ({page}) => {
+    const loginPage = new LoginPage(page);
+    const searchPage = new SearchPage(page);
+
+    await loginPage.gotoLoginPage();
+    await loginPage.login(
+        loginData.valid_user.email, 
+        loginData.valid_user.password
+    );
+
+    await searchPage.searchForItem(searchData.invalid_item.name);
+    await expect(searchPage.noItemsFound).toBeVisible();
+})
+
+
