@@ -1,0 +1,9 @@
+{
+    "valid_item": {
+        "name": "Pikachu"
+    },
+
+    "invalid_item": {
+        "name": "Goku"
+    }
+}
