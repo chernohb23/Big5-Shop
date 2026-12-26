@@ -41,7 +41,7 @@ test('Item details are correct for valid item', async ({page}) => {
     const loginPage = new LoginPage(page);
     const productPage = new ProductPage(page);
 
-    await loginPage.gotoLoginPage();
+     loginPage.gotoLoginPage();
     await loginPage.login(
         loginData.valid_user.email, 
         loginData.valid_user.password

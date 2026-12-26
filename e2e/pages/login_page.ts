@@ -17,8 +17,8 @@ export class LoginPage {
         this.errorMessage = page.getByRole('alert');    
     }
 
-    async gotoLoginPage() {
-        await this.page.goto('/login');
+    gotoLoginPage() {
+        return this.page.goto('/login');
     }
 
     async login(email: string, pass: string) {
