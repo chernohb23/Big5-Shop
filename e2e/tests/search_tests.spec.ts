@@ -6,9 +6,6 @@ import loginData from '../test-data/login-data.json'
 import {SearchPage} from '../pages/search_page.ts';
 import searchData from '../test-data/search-data.json'
 
-import {ProductPage} from '../pages/product_page.ts';
-import productData from '../test-data/product-data.json'
-
 test('Valid item is found', async ({page}) => {
     const loginPage = new LoginPage(page);
     const searchPage = new SearchPage(page);
