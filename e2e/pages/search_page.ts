@@ -16,7 +16,7 @@ export class SearchPage {
         await this.searchInput.press('Enter');
     }
 
-    getItemCard(itemName: string) {
+    getItemCard(itemName: string): Locator {
         return this.page.getByRole('link', { name: itemName });
     }
 }
