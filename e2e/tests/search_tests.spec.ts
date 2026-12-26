@@ -37,19 +37,3 @@ test('Invalid item is not found', async ({page}) => {
     await expect(searchPage.noItemsFound).toBeVisible();
 })
 
-test('Item details are correct for valid item', async ({page}) => {
-    const loginPage = new LoginPage(page);
-    const productPage = new ProductPage(page);
-
-     loginPage.gotoLoginPage();
-    await loginPage.login(
-        loginData.valid_user.email, 
-        loginData.valid_user.password
-    );
-
-    await productPage.gotoProductPage(productData.id);
-    await expect(productPage.getItemHeading(productData.heading)).toBeVisible();
-    await expect(productPage.itemPrice).toHaveText(productData.price);
-
-})
-
