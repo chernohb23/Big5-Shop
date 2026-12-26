@@ -20,7 +20,7 @@
             <p class="text-secondary mb-3" style="font-size: 1.45rem;" th:text="${item.category}">Category</p>
 
             <!-- Dynamic Price -->
-            <h2 class="fw-bold mb-3" style="color: #8190A5;" th:text="'$' + ${item.price}">$0.00</h2>
+            <h2 class="fw-bold mb-3" id="price" style="color: #8190A5;" th:text="'$' + ${item.price}">$0.00</h2>
 
             <!-- Add to Cart Logic (Optional: Form to submit ID) -->
             <form th:action="@{/cart/add}" method="post">

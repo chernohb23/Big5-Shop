@@ -6,7 +6,10 @@ import loginData from '../test-data/login-data.json'
 import {SearchPage} from '../pages/search_page.ts';
 import searchData from '../test-data/search-data.json'
 
-test('Item found for valid item', async ({page}) => {
+import {ProductPage} from '../pages/product_page.ts';
+import productData from '../test-data/product-data.json'
+
+test('Valid item is found', async ({page}) => {
     const loginPage = new LoginPage(page);
     const searchPage = new SearchPage(page);
 
@@ -20,7 +23,7 @@ test('Item found for valid item', async ({page}) => {
     await expect(searchPage.getItemCard(searchData.valid_item.name)).toBeVisible();
 })
 
-test('No items found for invalid item', async ({page}) => {
+test('Invalid item is not found', async ({page}) => {
     const loginPage = new LoginPage(page);
     const searchPage = new SearchPage(page);
 
@@ -34,4 +37,19 @@ test('No items found for invalid item', async ({page}) => {
     await expect(searchPage.noItemsFound).toBeVisible();
 })
 
+test('Item details are correct for valid item', async ({page}) => {
+    const loginPage = new LoginPage(page);
+    const productPage = new ProductPage(page);
+
+    await loginPage.gotoLoginPage();
+    await loginPage.login(
+        loginData.valid_user.email, 
+        loginData.valid_user.password
+    );
+
+    await productPage.gotoProductPage(productData.id);
+    await expect(productPage.getItemHeading(productData.heading)).toBeVisible();
+    await expect(productPage.itemPrice).toHaveText(productData.price);
+
+})
 
