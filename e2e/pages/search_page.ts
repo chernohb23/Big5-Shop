@@ -19,10 +19,16 @@ export class SearchPage {
     }
 
     getItemCard(itemName: string): Locator {
-        return this.page.getByRole('link', { name: itemName });
+        const itemLink = this.page.getByRole('link', { name: (itemName) });
+
+        return this.page
+            .locator('div.col-12.col-sm-6.col-md-4.col-lg-3')
+            .filter({ has: itemLink });
     }
 
-    clickAddToCart() {
-        return this.addToCartButton.click();
+    clickAddToCart(itemName: string) {
+        return this.getItemCard(itemName)
+            .getByRole('button', { name: '+' })
+            .click();
     }
 }
