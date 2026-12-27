@@ -37,11 +37,10 @@ test('Add item to cart from search results page', async ({page}) => {
         loginData.valid_user.password
     );
     
-    // comments cuz lowkey kinda messy
-    await searchPage.searchForItem(cartData.itemName); // search for item
-    await expect(searchPage.getItemCard(cartData.itemName)).toBeVisible(); // make sure item card shows up
-    await searchPage.clickAddToCart(cartData.itemName); // click add to cart button on item card
-    
-    await cartPage.clickCart(); // click cart button to go to cart page
-    await expect(cartPage.getCartItem(cartData.itemName)).toBeVisible(); // make sure item is in cart
+    await searchPage.searchForItem(cartData.itemName); 
+    await expect(searchPage.getItemCard(cartData.itemName)).toBeVisible(); 
+    await searchPage.clickAddToCart(cartData.itemName); 
+
+    await cartPage.clickCart(); 
+    await expect(cartPage.getCartItem(cartData.itemName)).toBeVisible(); 
 })

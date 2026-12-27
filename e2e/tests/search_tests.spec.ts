@@ -31,6 +31,7 @@ test('Invalid item is not found', async ({page}) => {
     );
 
     await searchPage.searchForItem(searchData.invalid_item.name);
+    await expect(searchPage.getItemCard(searchData.invalid_item.name)).not.toBeVisible();
     await expect(searchPage.noItemsFound).toBeVisible();
 })
 
