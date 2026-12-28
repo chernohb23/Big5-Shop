@@ -44,3 +44,22 @@ test('Add item to cart from search results page', async ({page}) => {
     await cartPage.clickCart(); 
     await expect(cartPage.getCartItem(cartData.itemName)).toBeVisible(); 
 })
+
+test('Add suggested item to cart from product page', async ({page}) => {
+    const loginPage = new LoginPage(page);
+    const productPage = new ProductPage(page);
+    const cartPage = new CartPage(page);
+
+    await loginPage.gotoLoginPage();
+    await loginPage.login(
+        loginData.valid_user.email, 
+        loginData.valid_user.password
+    );
+
+    await productPage.gotoProductPage(cartData.id);
+    await expect(productPage.getItemCard(cartData.suggestedItem)).toBeVisible();
+    await productPage.clickAddToCartSuggested(cartData.suggestedItem);
+
+    await cartPage.clickCart();
+    await expect(cartPage.getCartItem(cartData.suggestedItem)).toBeVisible();
+});

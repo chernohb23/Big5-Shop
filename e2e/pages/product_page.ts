@@ -21,8 +21,22 @@ export class ProductPage {
     getItemHeading(itemName: string): Locator { 
         return this.page.getByRole('heading', { name: itemName });
     }
-    
+
     clickAddToCart() {
         return this.addToCartButton.click();
+    }
+
+    getItemCard(itemName: string): Locator {
+        const itemLink = this.page.getByRole('link', { name: (itemName) });
+
+        return this.page
+            .locator('div.col-12.col-sm-6.col-md-4.col-lg-3')
+            .filter({ has: itemLink });
+    }
+
+    clickAddToCartSuggested(itemName: string) {
+        return this.getItemCard(itemName)
+            .getByRole('button', { name: '+' })
+            .click();
     }
 }
