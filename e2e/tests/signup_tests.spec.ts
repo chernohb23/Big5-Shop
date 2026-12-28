@@ -16,8 +16,8 @@ test('Signup is successful', async ({page}) => {
         signupData.valid_signup.confirm_password
     );
 
-    await expect(page).toHaveURL('/login');
-
+    await expect(page).toHaveURL('/login'); // app tries to redirect to home after signup
+                                            // but since signup doesn't set a session, we're redirected again to login
     await loginPage.login(
         signupData.valid_signup.email, 
         signupData.valid_signup.password
