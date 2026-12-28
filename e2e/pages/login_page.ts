@@ -5,7 +5,6 @@ export class LoginPage {
     readonly emailInput: Locator;
     readonly passwordInput: Locator;
     readonly loginButton: Locator;
-    readonly banner: Locator;
     readonly errorMessage: Locator;
 
     constructor(page: Page) {
@@ -13,7 +12,6 @@ export class LoginPage {
         this.emailInput = page.locator('#email');
         this.passwordInput = page.locator('#password');
         this.loginButton = page.locator('#login');
-        this.banner = page.locator('#banner');
         this.errorMessage = page.getByRole('alert');    
     }
 

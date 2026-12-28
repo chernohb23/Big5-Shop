@@ -1,5 +1,12 @@
 {
-  "id": "18",
-  "itemName": "Fire Flower",
-  "suggestedItem": "Super Mushroom"
+    "item1": {
+        "id": "18",
+        "itemName": "Fire Flower",
+        "suggestedItem": "Super Mushroom"
+    },
+
+    "item2": {
+        "id": "2",
+        "itemName": "Diamond Sword"
+    }
 }
