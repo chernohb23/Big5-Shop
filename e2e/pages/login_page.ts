@@ -5,14 +5,16 @@ export class LoginPage {
     readonly emailInput: Locator;
     readonly passwordInput: Locator;
     readonly loginButton: Locator;
-    readonly errorMessage: Locator;
+    readonly invalidError: Locator;
 
     constructor(page: Page) {
         this.page = page;
         this.emailInput = page.locator('#email');
         this.passwordInput = page.locator('#password');
         this.loginButton = page.locator('#login');
-        this.errorMessage = page.getByRole('alert');    
+        this.invalidError = page.getByRole('alert').filter({
+            hasText: 'Invalid Email or Password',
+        });
     }
 
     gotoLoginPage() {

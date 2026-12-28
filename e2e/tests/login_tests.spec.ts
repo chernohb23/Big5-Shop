@@ -14,7 +14,7 @@ test('Login Success', async ({page}) => {
         loginData.valid_user.email, 
         loginData.valid_user.password
     );
-    
+
     await expect(homePage.banner).toBeVisible();
 });    
 
@@ -26,5 +26,5 @@ test('Login Failure', async ({page}) => {
         loginData.invalid_user.email, 
         loginData.invalid_user.password
     );
-    await expect(loginPage.errorMessage).toBeVisible();
+    await expect(loginPage.invalidError).toBeVisible();
 });

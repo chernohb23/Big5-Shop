@@ -1,0 +1,28 @@
+import {test, expect} from './fixtures.ts';
+
+import {SignupPage} from '../pages/signup_page.ts';
+import signupData from '../test-data/signup-data.json'
+
+test('Email already exists error is displayed', async ({page}) => {
+    const signupPage = new SignupPage(page);
+
+    await signupPage.gotoSignupPage();
+    await signupPage.signup(
+        signupData.email_already_exists.email, 
+        signupData.email_already_exists.password,
+        signupData.email_already_exists.confirm_password
+    );
+    await expect(signupPage.emailAlreadyExistsError).toBeVisible();
+})
+
+test('Password mismatch error is displayed', async ({page}) => {
+    const signupPage = new SignupPage(page);
+
+    await signupPage.gotoSignupPage();
+    await signupPage.signup(
+        signupData.password_mismatch.email, 
+        signupData.password_mismatch.password,
+        signupData.password_mismatch.confirm_password
+    );
+    await expect(signupPage.passwordMismatchError).toBeVisible();
+})
