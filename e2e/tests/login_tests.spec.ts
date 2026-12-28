@@ -2,12 +2,8 @@ import {test, expect} from './fixtures.ts';
 import {LoginPage} from '../pages/login_page.ts';
 import loginData from '../test-data/login-data.json'
 
-import {HomePage} from '../pages/home_page.ts';
-
-test('Login Success', async ({page}) => {
+test('Login is successful', async ({page}) => {
     const loginPage = new LoginPage(page);
-    const homePage = new HomePage(page);
-
 
     await loginPage.gotoLoginPage();
     await loginPage.login(
@@ -15,10 +11,10 @@ test('Login Success', async ({page}) => {
         loginData.valid_user.password
     );
 
-    await expect(homePage.banner).toBeVisible();
+    await expect(page).toHaveURL('/');
 });    
 
-test('Login Failure', async ({page}) => {
+test('Invalid login credentials error is displayed', async ({page}) => {
     const loginPage = new LoginPage(page);
     
     await loginPage.gotoLoginPage();

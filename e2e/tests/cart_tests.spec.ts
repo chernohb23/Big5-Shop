@@ -9,8 +9,6 @@ import {ProductPage} from '../pages/product_page.ts';
 import {CartPage} from '../pages/cart_page.ts';
 import cartData from '../test-data/cart-data.json'
 
-import { HomePage } from '../pages/home_page.ts';
-
 test('Add item to cart from product page', async ({page}) => {
     const loginPage = new LoginPage(page);
     const productPage = new ProductPage(page);
@@ -70,7 +68,6 @@ test('Remove item from cart with single item', async ({page}) => {
     const loginPage = new LoginPage(page);
     const productPage = new ProductPage(page);
     const cartPage = new CartPage(page);
-    const homePage = new HomePage(page);
 
     await loginPage.gotoLoginPage();
     await loginPage.login(
@@ -84,9 +81,7 @@ test('Remove item from cart with single item', async ({page}) => {
     await expect(cartPage.getCartItem(cartData.item1.itemName)).toBeVisible();
 
     await cartPage.clickRemove(cartData.item1.itemName); // remove only item from cart
-    await expect(homePage.banner).toBeVisible(); // redirect to home page after removing last item from cart
-
-
+    await expect(page).toHaveURL('/'); // redirect to home page after removing last item from cart
 })
 
 test('Remove item from cart with multiple items', async ({page}) => {
